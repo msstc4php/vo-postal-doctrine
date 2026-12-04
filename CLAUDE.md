@@ -6,8 +6,8 @@ Guidance for Claude Code in this repository. Deep references live under `.claude
 
 `msstc4php/vo-postal-doctrine`: Doctrine ORM and MongoDB ODM types for `msstc4php/vo-postal`. Built on the abstract
 types of `msstc4php/vo-base-doctrine`. PHP >= 8.4. No Symfony dependency; `Orm` and `Odm` never see each other
-(`deptrac.yaml`). Namespace `MSSTC4PHP\ValueObject\Postal\Doctrine\`. The types arrive in the plan's Task 9; the
-registrars are empty until then.
+(`deptrac.yaml`). Namespace `MSSTC4PHP\ValueObject\Postal\Doctrine\`. 12 types per branch: `postal_code`,
+ten national string types, `postal_address`.
 
 ## Common commands
 
@@ -23,6 +23,14 @@ them as `dev-main as 1.3.0` (vo-base-doctrine), `dev-main as 1.4.0` (vo-base) an
   otherwise.
 
 Never commit `composer-local.json` or a lock file.
+
+## Adding a class of vo-postal
+
+A new national `PostalCode` subclass: add `Orm\<Name>Type` (`NAME` `postal_<country>_<name>`, `valueObjectClass()`,
+`columnLength()` returning `<Class>::MAX_LENGTH`) and `Odm\<Name>Type`, list both in the two `TypeRegistrar::TYPES` (same
+order), add a `Samples::strings()` row with the literal length and the longest sample, and bump the counts in
+`TypeRegistrarTest` and `EveryPostalClassHasATypeTest`. A new composite needs a codec in `Codecs::all()` and a
+`Samples::composites()` row. `SimplePostalCode` stays without a type.
 
 ## Release order
 
