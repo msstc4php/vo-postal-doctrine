@@ -14,6 +14,9 @@ use MSSTC4PHP\ValueObject\Postal\SimplePostalCode;
 /**
  * Per string type: the name, a canonical sample, the column length as a literal, a stored value that must be refused,
  * and a value at the longest stored form (its length in characters is the column length).
+ *
+ * Contains public sector information licensed under the Open Government Licence v3.0
+ * (the postcode `EC1A 1BB` is from the gov.uk ILR Specification Appendix C); other values are invented or (derived).
  */
 final class Samples
 {
@@ -44,12 +47,12 @@ final class Samples
     {
         yield 'full address' => [
             'postal_address',
-            PostalAddress::of(CountryCode::GB, 'London', ['10 Downing Street', 'Flat 2'], 'SW1A 2AA', 'Westminster', 'Greater London'),
+            PostalAddress::of(CountryCode::GB, 'London', ['10 Example Street', 'Flat 2'], 'EC1A 1BB', 'Westminster', 'Greater London'),
             [
                 'country' => 'GB',
-                'postalCode' => 'SW1A 2AA',
+                'postalCode' => 'EC1A 1BB',
                 'locality' => 'London',
-                'line1' => '10 Downing Street',
+                'line1' => '10 Example Street',
                 'line2' => 'Flat 2',
                 'line3' => null,
                 'line4' => null,

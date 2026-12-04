@@ -21,6 +21,10 @@ use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Contains public sector information licensed under the Open Government Licence v3.0
+ * (the postcode `EC1A 1BB` is from the gov.uk ILR Specification Appendix C).
+ */
 #[CoversClass(PostalCodeType::class)]
 #[CoversClass(PostalAddressType::class)]
 #[CoversClass(TypeRegistrar::class)]
@@ -90,7 +94,7 @@ final class OdmRoundTripTest extends TestCase
 
     public function testAnAddressSurvivesAFlushAndReload(): void
     {
-        $address = PostalAddress::of(CountryCode::GB, 'London', ['10 Downing Street', 'Flat 2'], 'SW1A 2AA', 'Westminster', 'Greater London');
+        $address = PostalAddress::of(CountryCode::GB, 'London', ['10 Example Street', 'Flat 2'], 'EC1A 1BB', 'Westminster', 'Greater London');
         $this->documentManager->persist(new Customer(address: $address));
         $this->documentManager->flush();
         $this->documentManager->clear();
@@ -107,7 +111,7 @@ final class OdmRoundTripTest extends TestCase
     {
         $field = \str_repeat('ж', PostalAddress::MAX_FIELD_LENGTH);
         $private = \str_repeat('щ', PostalAddress::MAX_FIELD_LENGTH);
-        $address = PostalAddress::of(CountryCode::GB, $field, [$private, $private, $private, $private], 'SW1A 2AA', $private, $field);
+        $address = PostalAddress::of(CountryCode::GB, $field, [$private, $private, $private, $private], 'EC1A 1BB', $private, $field);
         $this->documentManager->persist(new Customer(address: $address));
         $this->documentManager->flush();
         $this->documentManager->clear();
@@ -125,7 +129,7 @@ final class OdmRoundTripTest extends TestCase
         foreach (['line1', 'line2', 'line3', 'line4', 'dependentLocality'] as $key) {
             self::assertSame($private, $stored[$key]);
         }
-        self::assertSame('SW1A 2AA', $stored['postalCode']);
+        self::assertSame('EC1A 1BB', $stored['postalCode']);
         self::assertStringNotContainsString('щ', $address->masked());
     }
 

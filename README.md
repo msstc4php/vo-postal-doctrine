@@ -73,7 +73,7 @@ database's own means (access control, encryption at rest).
 
 0.x: names and lengths may still change. Drafted for 1.0: the type names (`postal_*`) and ORM column lengths freeze for
 1.x, a minor release never changes the SQL declaration, and a type for a new vo-postal national class comes in a minor
-release. vo-postal never refuses in a minor a value an earlier release accepted, so stored rows keep hydrating.
+release. From vo-postal 1.0 on, a minor never refuses a value an earlier release accepted, so stored rows keep hydrating.
 
 ## License
 
