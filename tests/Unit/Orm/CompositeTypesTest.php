@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\Postal\Doctrine\Tests\Unit\Orm;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
 use InvalidArgumentException;
 use MSSTC4PHP\ValueObject\Contract\ValueObject;
@@ -13,6 +13,7 @@ use MSSTC4PHP\ValueObject\I18n\CountryCode;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\PostalAddressType;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Tests\Support\Sqlite;
 use MSSTC4PHP\ValueObject\Postal\Exception\InvalidPostalAddressException;
 use MSSTC4PHP\ValueObject\Postal\PostalCode;
 use Override;
@@ -25,13 +26,13 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(TypeRegistrar::class)]
 final class CompositeTypesTest extends TestCase
 {
-    private SQLitePlatform $platform;
+    private AbstractPlatform $platform;
 
     #[Override]
     protected function setUp(): void
     {
         TypeRegistrar::registerAll();
-        $this->platform = new SQLitePlatform();
+        $this->platform = Sqlite::platform();
     }
 
     /**

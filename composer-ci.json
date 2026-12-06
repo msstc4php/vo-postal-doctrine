@@ -72,8 +72,5 @@
         "doctrine/dbal": "To persist the postal value objects as Doctrine ORM column types.",
         "doctrine/orm": "To map the postal value objects with Doctrine ORM.",
         "doctrine/mongodb-odm": "To persist the postal value objects with Doctrine MongoDB ODM."
-    },
-    "conflict": {
-        "phpstan/phpstan": ">=2.4"
     }
 }

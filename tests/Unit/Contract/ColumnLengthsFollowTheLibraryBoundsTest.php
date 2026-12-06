@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace MSSTC4PHP\ValueObject\Postal\Doctrine\Tests\Unit\Contract;
 
-use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Types\Type;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Tests\Support\Sqlite;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\TestCase;
@@ -32,7 +32,7 @@ final class ColumnLengthsFollowTheLibraryBoundsTest extends TestCase
         $bound = \constant($class . '::MAX_LENGTH');
         self::assertIsInt($bound);
 
-        self::assertSame(\sprintf('VARCHAR(%d)', $bound), $type->getSQLDeclaration([], new SQLitePlatform()));
+        self::assertSame(\sprintf('VARCHAR(%d)', $bound), $type->getSQLDeclaration([], Sqlite::platform()));
     }
 
     public function testEveryOrmStringTypeHasASample(): void
